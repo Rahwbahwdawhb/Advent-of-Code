@@ -11,23 +11,26 @@ def fetch_function(year, day):
     year_folder = f"AOC-{year}"
     if not os.path.isdir(year_folder):
         os.mkdir(year_folder)
-    day_folder_name=f"{year_folder}/Day {day}"
-    directory_items=os.listdir()
-    if day_folder_name not in directory_items:
+    day_folder_name = f"{year_folder}/Day {day}"
+    if not os.path.isdir(day_folder_name):
         os.mkdir(day_folder_name)
-        shutil.copyfile('day_template.py',os.path.join(day_folder_name,f'Day{day}.py'))
+    directory_items = os.listdir(day_folder_name)
+    day_file = f'Day{day}.py'
+    if day_file not in directory_items:
+        shutil.copyfile('day_template.py', os.path.join(day_folder_name, day_file))
+    
     try:
-        with open(os.path.join(day_folder_name,'input.txt')) as f:
+        with open(os.path.join(day_folder_name, 'input.txt')) as f:
             if len(f.read())==0:
-                fetch_input_bool=True
+                fetch_input_bool = True
             else:
-                fetch_input_bool=False
+                fetch_input_bool = False
     except:
-        fetch_input_bool=True
+        fetch_input_bool = True
     if fetch_input_bool:
-        url=f"https://adventofcode.com/{year}/day/{day}/input"
-        req=requests.get(url=url,cookies={cookie_token_list[0]:cookie_token_list[1]})
-        with open(os.path.join(day_folder_name,'input.txt'),'w') as f:
+        url = f"https://adventofcode.com/{year}/day/{day}/input"
+        req = requests.get(url=url, cookies={cookie_token_list[0]:cookie_token_list[1]})
+        with open(os.path.join(day_folder_name, 'input.txt'), 'w') as f:
             f.write(req.text)
         print(f'Input fetched into file: Day {day_folder_name}/input.txt')
 
@@ -38,14 +41,14 @@ if __name__=='__main__':
     import sys
     import shutil
     fmt_info = "'Input should be: year day, e.g.: 2026 01'"
-    if len(sys.argv)==3:
+    if len(sys.argv) == 3:
         try:
-            year=int(sys.argv[1])
-            day=int(sys.argv[2])
+            year = int(sys.argv[1])
+            day = int(sys.argv[2])
             os.chdir(os.path.dirname(__file__))
             try:
                 with open('token.txt') as f:
-                    cookie_token_list=f.read().split('=')
+                    cookie_token_list = f.read().split('=')
             except:
                 print('Something went wrong when reading token.txt :(')        
             fetch_function(year, day)
