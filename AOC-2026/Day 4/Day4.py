@@ -1,6 +1,7 @@
 import os
 os.chdir(os.path.dirname(__file__))
 file = 'input.txt'
+# file = 'ex_p2.txt'
 with open(file) as f:
     barcodes = f.read().strip().split('\n')
 
